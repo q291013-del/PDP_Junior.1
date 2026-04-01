@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artel — Maishiy Texnika Do'koni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f4f0;--bg-card:#ffffff;--bg-nav:#0a0a0a;--surface:#eceae4;
+  --border:#dddbd3;--text:#111110;--text-muted:#6b6b67;--text-light:#a8a8a4;
+  --accent:#e63312;--accent-dark:#b82a0f;--accent-light:#fff0ee;
+  --blue:#1a56db;--blue-light:#eff4ff;--green:#0a7c4e;--green-light:#e8f5ee;
+  --yellow:#d97706;--nav-h:72px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.07);--shadow:0 4px 20px rgba(0,0,0,.10);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.14);
+  --radius:14px;--radius-sm:8px;--transition:.22s cubic-bezier(.4,0,.2,1);
+  --font-d:'Bebas Neue',Impact,sans-serif;--font-b:'Nunito',-apple-system,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0e0e0d;--bg-card:#1a1a18;--bg-nav:#050505;--surface:#222220;
+  --border:#2e2e2b;--text:#f0efe9;--text-muted:#9b9b96;--text-light:#5a5a56;
+  --accent:#ff4522;--accent-dark:#e63312;--accent-light:#2e1208;
+  --blue-light:#0d1a3a;--green-light:#0a2018;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.3);--shadow:0 4px 20px rgba(0,0,0,.45);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);line-height:1.6;font-size:15px;transition:background var(--transition),color var(--transition);min-height:100vh}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,select,textarea{font-family:inherit}
+ul{list-style:none}
+.container{max-width:1320px;margin:0 auto;padding:0 24px}
+.page-wrapper{padding-top:var(--nav-h)}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--bg-nav);z-index:1000}
+.navbar-inner{max-width:1320px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:16px}
+.nav-logo{font-family:var(--font-d);font-size:2rem;color:#fff;letter-spacing:2px;flex-shrink:0;cursor:pointer;display:flex;flex-direction:column;line-height:1.1}
+.nav-logo span{color:var(--accent)}
+.nav-logo small{font-size:.45rem;letter-spacing:3px;color:#666;text-transform:uppercase;font-family:var(--font-b);font-weight:700}
+.nav-search{flex:1;max-width:480px;position:relative}
+.nav-search input{width:100%;padding:10px 46px 10px 18px;border:1.5px solid #2a2a2a;border-radius:50px;background:#1a1a18;color:#f0efe9;font-size:.9rem;outline:none;transition:border-color var(--transition)}
+.nav-search input:focus{border-color:var(--accent)}
+.nav-search input::placeholder{color:#666}
+.nav-search button{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#888;font-size:1rem;line-height:1}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav-btn{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:50px;color:#ccc;font-size:.85rem;font-weight:700;transition:background var(--transition),color var(--transition);position:relative;white-space:nowrap}
+.nav-btn:hover{background:#1e1e1c;color:#fff}
+.nav-btn .badge{position:absolute;top:4px;right:8px;background:var(--accent);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.theme-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:1.1rem;transition:background var(--transition)}
+.theme-btn:hover{background:#1e1e1c;color:#fff}
+
+/* HERO */
+.hero{background:var(--bg-nav);color:#fff;padding:72px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:'Artel';position:absolute;font-family:var(--font-d);font-size:22vw;color:rgba(255,255,255,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:10px}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;gap:60px}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(230,51,18,.15);border:1px solid rgba(230,51,18,.3);color:var(--accent);padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.hero-title{font-family:var(--font-d);font-size:clamp(2.8rem,7vw,5.5rem);line-height:.95;letter-spacing:2px;color:#fff;margin-bottom:20px}
+.hero-title span{color:var(--accent)}
+.hero-sub{color:#999;font-size:.98rem;line-height:1.7;max-width:420px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:14px 32px;border-radius:50px;font-weight:700;font-size:.95rem;transition:background var(--transition),transform var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-outline{border:1.5px solid #333;color:#ccc;padding:13px 28px;border-radius:50px;font-weight:700;font-size:.95rem;transition:border-color var(--transition),color var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:#fff;color:#fff}
+.hero-stats{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid #1e1e1c}
+.stat-num{font-family:var(--font-d);font-size:2.2rem;color:var(--accent);line-height:1}
+.stat-label{font-size:.72rem;color:#666;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.hero-card{background:#1a1a18;border:1px solid #2a2a2a;border-radius:20px;padding:28px;position:relative;overflow:hidden;flex:1;max-width:420px}
+.hero-card::after{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(230,51,18,.15) 0%,transparent 70%);pointer-events:none}
+.hero-prod-emoji{font-size:6rem;text-align:center;padding:24px 0;transition:all .5s ease}
+.hero-prod-name{font-family:var(--font-d);font-size:1.4rem;color:#fff;letter-spacing:1px;margin-bottom:8px}
+.hero-prod-price{color:var(--accent);font-size:1.5rem;font-weight:800}
+.hero-prod-old{color:#555;text-decoration:line-through;font-size:.88rem;margin-left:8px}
+.hero-prod-rating{display:flex;align-items:center;gap:4px;color:#d97706;margin-top:8px;font-size:.85rem}
+
+/* CATS */
+.cats-section{padding:40px 0 10px}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cat-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 12px;text-align:center;cursor:pointer;transition:all var(--transition);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cat-card:hover,.cat-card.active{border-color:var(--accent);background:var(--accent-light);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.cat-icon{font-size:1.9rem;line-height:1}
+.cat-name{font-size:.78rem;font-weight:800;color:var(--text)}
+.cat-count{font-size:.7rem;color:var(--text-muted)}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;padding-top:48px}
+.section-title{font-family:var(--font-d);font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:2px;line-height:1;color:var(--text)}
+.section-title span{color:var(--accent)}
+.section-sub{color:var(--text-muted);font-size:.88rem;margin-top:4px}
+.see-all{color:var(--accent);font-weight:700;font-size:.85rem;display:flex;align-items:center;gap:4px;transition:gap var(--transition);flex-shrink:0}
+.see-all:hover{gap:8px}
+
+/* PRODUCTS GRID */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+.product-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all var(--transition);position:relative}
+.product-card:hover{box-shadow:var(--shadow);border-color:transparent;transform:translateY(-3px)}
+.product-img-wrap{position:relative;aspect-ratio:4/3;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:4.5rem;overflow:hidden;cursor:pointer}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;padding:3px 10px;border-radius:50px;font-size:.68rem;font-weight:800;letter-spacing:.5px}
+.product-badge.new-badge{background:var(--blue)}
+.product-badge.hot-badge{background:var(--yellow)}
+.product-wish{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:var(--shadow-sm);transition:all var(--transition);color:var(--text-muted);opacity:0}
+.product-card:hover .product-wish{opacity:1}
+.product-wish:hover,.product-wish.active{color:var(--accent);transform:scale(1.1)}
+.product-body{padding:14px}
+.product-cat-tag{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:4px}
+.product-name{font-weight:800;font-size:.92rem;line-height:1.3;color:var(--text);cursor:pointer;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-name:hover{color:var(--accent)}
+.product-rating{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.stars{color:var(--yellow);font-size:.78rem;letter-spacing:-1px}
+.rating-count{font-size:.72rem;color:var(--text-muted)}
+.product-price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price-block{display:flex;flex-direction:column;gap:1px}
+.price-current{font-size:1.15rem;font-weight:800;color:var(--text)}
+.price-old{font-size:.78rem;color:var(--text-light);text-decoration:line-through}
+.price-discount{background:var(--accent-light);color:var(--accent);font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:50px;display:inline-block;margin-top:2px}
+.add-to-cart-btn{background:var(--text);color:var(--bg);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--transition);flex-shrink:0}
+.add-to-cart-btn:hover{background:var(--accent);transform:scale(1.08)}
+.stock-info{font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;gap:3px;margin-top:6px}
+.in-stock{color:var(--green)}
+.out-stock{color:var(--accent)}
+
+/* FILTERS */
+.filters-bar{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.filter-select{background:var(--bg-card);border:1.5px solid var(--border);color:var(--text);padding:9px 14px;border-radius:50px;font-size:.84rem;font-weight:700;cursor:pointer;outline:none;transition:border-color var(--transition)}
+.filter-select:focus{border-color:var(--accent)}
+.filters-count{margin-left:auto;color:var(--text-muted);font-size:.84rem}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;padding:40px 0 20px;flex-wrap:wrap}
+.page-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.84rem;font-weight:700;cursor:pointer;transition:all var(--transition)}
+.page-btn:hover{border-color:var(--accent);color:var(--accent)}
+.page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.page-btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+.page-ellipsis{color:var(--text-muted);font-weight:700;padding:0 4px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg-card);border-radius:20px;width:100%;max-width:760px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);transform:scale(.94) translateY(20px);transition:transform var(--transition);position:relative}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.1rem;z-index:1;transition:background var(--transition)}
+.modal-close:hover{background:var(--accent);color:#fff}
+.modal-body{padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.modal-img{aspect-ratio:1;background:var(--surface);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:6rem}
+.modal-cat-tag{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:8px}
+.modal-name{font-family:var(--font-d);font-size:1.7rem;letter-spacing:1px;color:var(--text);margin-bottom:10px;line-height:1.1}
+.modal-rating{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.modal-price{font-size:1.9rem;font-weight:800;color:var(--accent);margin-bottom:3px}
+.modal-old-price{color:var(--text-light);text-decoration:line-through;font-size:.88rem;margin-bottom:14px}
+.modal-desc{color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:18px}
+.modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.spec-item{background:var(--surface);border-radius:var(--radius-sm);padding:9px 11px}
+.spec-key{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.spec-val{font-size:.83rem;font-weight:700;color:var(--text)}
+.modal-qty{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qty-btn{width:34px;height:34px;border-radius:50%;background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;transition:background var(--transition)}
+.qty-btn:hover{background:var(--accent);color:#fff}
+.qty-num{font-size:1.1rem;font-weight:800;min-width:22px;text-align:center}
+.modal-actions{display:flex;gap:10px}
+.btn-add-cart{flex:1;background:var(--accent);color:#fff;padding:13px;border-radius:50px;font-weight:700;font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--transition)}
+.btn-add-cart:hover{background:var(--accent-dark)}
+.btn-wish{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all var(--transition)}
+.btn-wish:hover,.btn-wish.active{border-color:var(--accent);color:var(--accent)}
+
+/* CART SIDEBAR */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:3000;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--bg-card);box-shadow:var(--shadow-lg);z-index:3001;display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--transition)}
+.cart-overlay.open .cart-sidebar{transform:translateX(0)}
+.cart-head{padding:22px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-head-title{font-family:var(--font-d);font-size:1.7rem;letter-spacing:1px}
+.cart-close{width:34px;height:34px;border-radius:50%;background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:background var(--transition)}
+.cart-close:hover{background:var(--accent);color:#fff}
+.cart-items{flex:1;overflow-y:auto;padding:14px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-muted);gap:10px;text-align:center}
+.cart-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:60px;height:60px;border-radius:10px;background:var(--surface);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:700;font-size:.88rem;margin-bottom:3px}
+.cart-item-price{color:var(--accent);font-weight:800;font-size:.88rem}
+.cart-item-controls{display:flex;align-items:center;gap:7px;margin-top:7px}
+.ci-qty-btn{width:24px;height:24px;border-radius:50%;background:var(--surface);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background var(--transition)}
+.ci-qty-btn:hover{background:var(--accent);color:#fff}
+.ci-qty{font-size:.88rem;font-weight:800;min-width:18px;text-align:center}
+.cart-item-remove{margin-left:auto;color:var(--text-muted);font-size:.82rem;transition:color var(--transition)}
+.cart-item-remove:hover{color:var(--accent)}
+.cart-foot{padding:18px;border-top:1px solid var(--border)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:7px;font-size:.88rem;color:var(--text-muted)}
+.cart-total-row.final{font-size:1.05rem;font-weight:800;color:var(--text);border-top:1px solid var(--border);padding-top:11px;margin-top:7px}
+.checkout-btn{width:100%;background:var(--accent);color:#fff;padding:14px;border-radius:50px;font-weight:800;font-size:.98rem;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background var(--transition)}
+.checkout-btn:hover{background:var(--accent-dark)}
+
+/* DEALS */
+.deals-banner{background:linear-gradient(135deg,#0a0a0a 0%,#1e1e1c 100%);border-radius:20px;padding:38px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden;margin:24px 0}
+.deals-banner::before{content:'🔥';position:absolute;right:48px;font-size:8rem;opacity:.07;top:50%;transform:translateY(-50%)}
+.deals-title{font-family:var(--font-d);font-size:2.3rem;color:#fff;letter-spacing:2px;margin-bottom:6px}
+.deals-sub{color:#888;font-size:.88rem}
+.deals-timer{display:flex;gap:10px}
+.timer-block{text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:11px 15px;min-width:58px}
+.timer-num{font-family:var(--font-d);font-size:1.9rem;color:var(--accent);line-height:1}
+.timer-label{font-size:.62rem;color:#666;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:36px 0}
+.feature-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px 18px;display:flex;gap:14px;align-items:flex-start;transition:all var(--transition)}
+.feature-card:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.feature-icon{font-size:1.9rem;flex-shrink:0}
+.feature-title{font-weight:800;font-size:.93rem;margin-bottom:3px}
+.feature-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--text);color:var(--bg);padding:11px 18px;border-radius:50px;font-size:.83rem;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);animation:toastIn .3s ease;max-width:300px}
+.toast.success{background:var(--green);color:#fff}
+.toast.error{background:var(--accent);color:#fff}
+@keyframes toastIn{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* SEARCH INFO */
+.search-info{background:var(--blue-light);border:1px solid #93c5fd;border-radius:var(--radius-sm);padding:11px 15px;font-size:.84rem;color:var(--blue);font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+
+/* CHECKOUT MODAL */
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.form-input{background:var(--surface);border:1.5px solid var(--border);color:var(--text);padding:11px 14px;border-radius:var(--radius-sm);font-size:.88rem;outline:none;transition:border-color var(--transition);width:100%}
+.form-input:focus{border-color:var(--accent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order-summary-box{background:var(--surface);border-radius:var(--radius);padding:14px;margin-bottom:18px}
+
+/* FOOTER */
+footer{background:var(--bg-nav);color:#888;padding:52px 0 28px;margin-top:52px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+.footer-col-title{font-family:var(--font-d);font-size:1.1rem;color:#fff;letter-spacing:1px;margin-bottom:14px}
+.footer-links{display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:.83rem;transition:color var(--transition)}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid #1e1e1c;padding-top:22px;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;flex-wrap:wrap;gap:10px}
+.footer-bottom span{color:var(--accent)}
+.social-links{display:flex;gap:10px}
+.social-btn{width:34px;height:34px;border-radius:50%;background:#1a1a18;color:#888;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.social-btn:hover{background:var(--accent);color:#fff}
+
+@media(max-width:900px){
+  .hero-inner{flex-direction:column}
+  .hero-card{max-width:100%}
+  .modal-body{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .deals-banner{flex-direction:column;text-align:center;padding:28px 24px}
+  .deals-banner::before{display:none}
+}
+@media(max-width:600px){
+  .nav-search{display:none}
+  .nav-btn span{display:none}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+  .cats-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-stats{gap:14px}
+  .cart-sidebar{width:100%}
+  .modal-body{padding:18px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      Artel<span>.</span>
+      <small>Maishiy Texnika</small>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Mahsulot qidiring..." oninput="searchQuery=this.value.trim()" onkeydown="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="showPage('home')">🏠 <span>Asosiy</span></button>
+      <button class="nav-btn" onclick="showPage('products')">📦 <span>Katalog</span></button>
+      <button class="nav-btn" onclick="openCart()" style="position:relative">
+        🛒 <span>Savat</span>
+        <span class="badge" id="cartBadge" style="display:none">0</span>
+      </button>
+      <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+<!-- HOME -->
+<div id="page-home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">🔥 O'zbekistonning #1 texnika markazi</div>
+          <h1 class="hero-title">Artel<br><span>MAISHIY</span><br>TEXNIKA</h1>
+          <p class="hero-sub">Eng yaxshi brendlar — Samsung, LG, Bosch, Midea. Kafolat, bo'lib to'lash va bepul yetkazib berish.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('products')">📦 Katalogni ko'rish</button>
+            <button class="btn-outline" onclick="document.getElementById('deals').scrollIntoView({behavior:'smooth'})">🔥 Chegirmalar</button>
+          </div>
+          <div class="hero-stats">
+            <div><div class="stat-num" id="sCnt">0</div><div class="stat-label">Mahsulot</div></div>
+            <div><div class="stat-num" id="cCnt">0</div><div class="stat-label">Kategoriya</div></div>
+            <div><div class="stat-num">24/7</div><div class="stat-label">Yordam</div></div>
+            <div><div class="stat-num">3</div><div class="stat-label">Yil kafolat</div></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-prod-emoji" id="hEmoji">📺</div>
+          <div class="hero-prod-name" id="hName">Yuklanmoqda...</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="hero-prod-price" id="hPrice"></span>
+            <span class="hero-prod-old" id="hOld"></span>
+          </div>
+          <div class="hero-prod-rating">⭐⭐⭐⭐⭐ <span id="hRating" style="color:#666;margin-left:4px"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="section-header">
+      <div><div class="section-title">KATEGORIYALAR</div><div class="section-sub">Toifa bo'yicha tanlang</div></div>
+    </div>
+    <div class="cats-grid" id="homeCats"></div>
+
+    <div id="deals" class="deals-banner">
+      <div>
+        <div class="deals-title">BUGUNGI CHEGIRMALAR 🔥</div>
+        <div class="deals-sub">Faqat bugun — cheklangan miqdorda!</div>
+      </div>
+      <div class="deals-timer">
+        <div class="timer-block"><div class="timer-num" id="tH">00</div><div class="timer-label">Soat</div></div>
+        <div class="timer-block"><div class="timer-num" id="tM">00</div><div class="timer-label">Daqiqa</div></div>
+        <div class="timer-block"><div class="timer-num" id="tS">00</div><div class="timer-label">Soniya</div></div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div><div class="section-title">TAVSIYA <span>ETILGAN</span></div><div class="section-sub">Eng sifatli mahsulotlar</div></div>
+      <button class="see-all" onclick="showPage('products')">Barchasi →</button>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+
+    <div class="section-header">
+      <div><div class="section-title">YANGI <span>KELDI</span></div><div class="section-sub">So'nggi qo'shilgan mahsulotlar</div></div>
+      <button class="see-all" onclick="showPage('products')">Barchasi →</button>
+    </div>
+    <div class="products-grid" id="newGrid"></div>
+
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🚚</div><div><div class="feature-title">Bepul yetkazib berish</div><div class="feature-desc">500 000 so'mdan yuqori buyurtmalarda</div></div></div>
+      <div class="feature-card"><div class="feature-icon">🛡️</div><div><div class="feature-title">3 yil kafolat</div><div class="feature-desc">Barcha maishiy texnikalarda</div></div></div>
+      <div class="feature-card"><div class="feature-icon">↩️</div><div><div class="feature-title">14 kun qaytarish</div><div class="feature-desc">Muammo bo'lsa to'liq qaytaramiz</div></div></div>
+      <div class="feature-card"><div class="feature-icon">💳</div><div><div class="feature-title">0% bo'lib to'lash</div><div class="feature-desc">24 oygacha muddatli to'lov</div></div></div>
+      <div class="feature-card"><div class="feature-icon">📞</div><div><div class="feature-title">24/7 Support</div><div class="feature-desc">Har doim yordam berishga tayyormiz</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="page-products" style="display:none">
+  <div class="container" style="padding-top:32px">
+    <div class="section-header">
+      <div><div class="section-title">BARCHA <span>MAHSULOTLAR</span></div><div class="section-sub" id="prodSubtitle">Barcha toifalar</div></div>
+    </div>
+    <div class="filters-bar">
+      <select class="filter-select" id="catFilter" onchange="applyFilters()">
+        <option value="">Barcha kategoriyalar</option>
+      </select>
+      <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+        <option value="newest">Yangi keldi</option>
+        <option value="price_asc">Narx: past → yuqori</option>
+        <option value="price_desc">Narx: yuqori → past</option>
+        <option value="popular">Mashhur</option>
+        <option value="discount">Chegirmali</option>
+      </select>
+      <select class="filter-select" id="priceFilter" onchange="applyFilters()">
+        <option value="">Barcha narxlar</option>
+        <option value="0-2000000">0 — 2 mln</option>
+        <option value="2000000-10000000">2 — 10 mln</option>
+        <option value="10000000-9999999999">10 mln+</option>
+      </select>
+      <div id="searchInfoBar" style="display:none" class="search-info">🔍 Qidiruv: "<span id="searchQueryTxt"></span>"</div>
+      <div class="filters-count" id="filtersCount">0 ta</div>
+    </div>
+    <div class="products-grid" id="allProductsGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+</div><!-- page-wrapper -->
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family:var(--font-d);font-size:1.8rem;color:#fff;letter-spacing:2px;margin-bottom:10px">Artel<span style="color:var(--accent)">.</span><br><small style="font-size:.45rem;letter-spacing:3px;color:#666;font-family:var(--font-b);font-weight:700">Maishiy Texnika</small></div>
+        <p style="font-size:.83rem;line-height:1.7;max-width:240px">O'zbekistonning eng ishonchli maishiy texnika do'koni. Sifat, narx va xizmat.</p>
+        <div class="social-links" style="margin-top:14px">
+          <a class="social-btn" title="Facebook">f</a>
+          <a class="social-btn" title="Instagram">📸</a>
+          <a class="social-btn" title="Telegram">✈️</a>
+          <a class="social-btn" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">SAHIFALAR</div>
+        <div class="footer-links">
+          <a onclick="showPage('home')">Bosh sahifa</a>
+          <a onclick="showPage('products')">Mahsulotlar</a>
+          <a href="#">Aksiyalar</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">MA'LUMOT</div>
+        <div class="footer-links">
+          <a href="#">Haqimizda</a>
+          <a href="#">Kafolat shartlari</a>
+          <a href="#">Yetkazib berish</a>
+          <a href="#">Qaytarish</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">BOG'LANISH</div>
+        <div class="footer-links">
+          <a href="tel:+998781234567">📞 +998 78 123-45-67</a>
+          <a href="mailto:info@Artel.uz">✉️ info@Artel.uz</a>
+          <a href="#">📍 Toshkent, Chilonzor</a>
+          <a href="#">🕐 9:00 — 21:00</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 <span>Artel</span>. Barcha huquqlar himoyalangan.</div>
+      <div>Made with ❤️ in Uzbekistan</div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProductModal()">✕</button>
+    <div class="modal-body">
+      <div>
+        <div class="modal-img" id="mImg">📦</div>
+      </div>
+      <div>
+        <div class="modal-cat-tag" id="mCat"></div>
+        <div class="modal-name" id="mName"></div>
+        <div class="modal-rating">
+          <span class="stars">⭐⭐⭐⭐⭐</span>
+          <span id="mRating" style="font-size:.78rem;color:var(--text-muted)"></span>
+        </div>
+        <div class="modal-price" id="mPrice"></div>
+        <div class="modal-old-price" id="mOldPrice"></div>
+        <div class="modal-desc" id="mDesc"></div>
+        <div class="modal-specs" id="mSpecs"></div>
+        <div class="modal-qty">
+          <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+          <span class="qty-num" id="mQty">1</span>
+          <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+          <span style="font-size:.78rem;color:var(--text-muted)">ta</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-add-cart" onclick="addFromModal()">🛒 Savatga qo'shish</button>
+          <button class="btn-wish" id="wishBtn" onclick="toggleModalWish()">🤍</button>
+        </div>
+        <div id="mStock" style="margin-top:10px;font-size:.78rem"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <div class="cart-sidebar">
+    <div class="cart-head">
+      <div class="cart-head-title">SAVAT 🛒</div>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsEl">
+      <div class="cart-empty"><div style="font-size:3.5rem">🛒</div><div style="font-weight:700">Savat bo'sh</div><div style="font-size:.83rem">Mahsulot qo'shing</div></div>
+    </div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total-row"><span>Jami:</span><span id="cSubtotal"></span></div>
+      <div class="cart-total-row"><span>Yetkazib berish:</span><span>15 000 so'm</span></div>
+      <div class="cart-total-row final"><span>Umumiy:</span><span id="cTotal"></span></div>
+      <button class="checkout-btn" onclick="openCheckout()">💳 Buyurtma berish</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal" style="max-width:540px">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div style="padding:28px">
+      <div style="font-family:var(--font-d);font-size:1.9rem;letter-spacing:1px;margin-bottom:20px">BUYURTMA 📋</div>
+      <div class="order-summary-box" id="checkoutSum"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Ism Familiya *</label><input class="form-input" id="fn" placeholder="Abdullayev Aziz"></div>
+          <div class="form-group"><label class="form-label">Telefon *</label><input class="form-input" id="fp" placeholder="+998 90 123-45-67"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Elektron pochta</label><input class="form-input" id="fe" type="email" placeholder="aziz@mail.com"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Shahar *</label><select class="form-input" id="fc"><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Namangan</option><option>Andijon</option><option>Farg'ona</option><option>Nukus</option></select></div>
+          <div class="form-group"><label class="form-label">To'lov usuli</label><select class="form-input" id="fpm"><option value="cash">Naqd pul</option><option value="card">Karta</option><option value="click">Click</option><option value="payme">Payme</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Manzil *</label><input class="form-input" id="fa" placeholder="Ko'cha, uy raqami..."></div>
+        <div class="form-group"><label class="form-label">Izoh</label><textarea class="form-input" id="fnotes" rows="2" placeholder="Qo'shimcha..."></textarea></div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="placeOrder()">✅ Buyurtmani tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastEl"></div>
+
+<script>
+// ===== DATABASE =====
+const CATS = [
+  {id:1,name:"Televizorlar",slug:"tv",icon:"📺"},
+  {id:2,name:"Muzlatgichlar",slug:"fridge",icon:"🧊"},
+  {id:3,name:"Kir yuvish",slug:"washing",icon:"🌀"},
+  {id:4,name:"Konditsioner",slug:"ac",icon:"❄️"},
+  {id:5,name:"Oshxona",slug:"kitchen",icon:"🍳"},
+  {id:6,name:"Uy tozalash",slug:"cleaning",icon:"🧹"},
+  {id:7,name:"Isitish",slug:"heating",icon:"🔥"},
+  {id:8,name:"Ovoz tizimi",slug:"audio",icon:"🔊"},
+];
+
+const PRODUCTS = [
+  {id:1,cat:1,name:'Samsung 65" QLED 4K Smart TV',price:12990000,disc:10990000,e:"📺",r:4.8,rv:124,st:12,feat:true,views:1240,sp:{Ekran:"65 dyuym",Texnologiya:"QLED 4K",Smart:"Android TV",HDR:"Ha",Kafolat:"3 yil"}},
+  {id:2,cat:1,name:'LG OLED 55" Ultra HD TV',price:18500000,disc:15900000,e:"📺",r:4.9,rv:89,st:5,feat:true,views:980,sp:{Ekran:"55 dyuym",Texnologiya:"OLED",Smart:"WebOS",HDR:"Dolby Vision",Kafolat:"3 yil"}},
+  {id:3,cat:1,name:'Xiaomi Mi TV A2 43"',price:4990000,disc:null,e:"📺",r:4.5,rv:210,st:30,feat:false,views:2100,sp:{Ekran:"43 dyuym",Texnologiya:"LED",Smart:"Android",HDR:"Ha",Kafolat:"2 yil"}},
+  {id:4,cat:1,name:'Sony Bravia XR 75" 8K',price:45000000,disc:38000000,e:"📺",r:5.0,rv:18,st:2,feat:true,views:320,sp:{Ekran:"75 dyuym",Texnologiya:"OLED 8K",Qayta_ishlash:"XR Cognitive",HDR:"Ha",Kafolat:"3 yil"}},
+  {id:5,cat:1,name:'Hisense 50A6K Smart TV',price:5990000,disc:4990000,e:"📺",r:4.4,rv:178,st:25,feat:false,views:2900,sp:{Ekran:"50 dyuym",Smart:"VIDAA",HDR:"10+",Ovoz:"Dolby",Kafolat:"2 yil"}},
+  {id:6,cat:2,name:'Samsung Family Hub 590L',price:22000000,disc:18500000,e:"🧊",r:4.7,rv:56,st:8,feat:true,views:760,sp:{Hajm:"590 litr",Eshik:"4 ta",Muzlatgich:"NoFrost",Smart:"Ha",Kafolat:"5 yil"}},
+  {id:7,cat:2,name:'LG InstaView 617L',price:15990000,disc:null,e:"🧊",r:4.6,rv:43,st:15,feat:false,views:540,sp:{Hajm:"617 litr",Shovqin:"36dB",NoFrost:"Ha",Energiya:"A+++",Kafolat:"5 yil"}},
+  {id:8,cat:2,name:'Artel MF 83 N Muzlatgich',price:5990000,disc:4990000,e:"🧊",r:4.3,rv:178,st:40,feat:false,views:2800,sp:{Hajm:"83 litr",Tur:"Bir kamerali",Energiya:"A+",Rang:"Oq",Kafolat:"2 yil"}},
+  {id:9,cat:2,name:'Bosch Serie 4 KGN49X',price:11500000,disc:9800000,e:"🧊",r:4.5,rv:67,st:11,feat:false,views:620,sp:{Hajm:"438 litr",NoFrost:"Ha",Energiya:"A++",Shovqin:"38dB",Kafolat:"3 yil"}},
+  {id:10,cat:2,name:'Haier HTF-610DM7',price:8990000,disc:7500000,e:"🧊",r:4.4,rv:89,st:13,feat:false,views:1100,sp:{Hajm:"610 litr",Eshik:"2 ta",NoFrost:"Ha",Energiya:"A++",Kafolat:"3 yil"}},
+  {id:11,cat:3,name:'LG F4WV910P2SE 10kg',price:8990000,disc:7490000,e:"🌀",r:4.8,rv:234,st:18,feat:true,views:3400,sp:{Sig:"10 kg",Aylanish:"1400 ayl/min",Energiya:"A+++",Dastur:"14 ta",Kafolat:"3 yil"}},
+  {id:12,cat:3,name:'Samsung WW90T504DAW 9kg',price:7500000,disc:null,e:"🌀",r:4.6,rv:145,st:22,feat:false,views:1800,sp:{Sig:"9 kg",Aylanish:"1200 ayl/min",Energiya:"A+++",Smart:"Ha",Kafolat:"3 yil"}},
+  {id:13,cat:3,name:'Bosch WAX32GH4BY 10kg',price:11200000,disc:9500000,e:"🌀",r:4.7,rv:89,st:9,feat:false,views:980,sp:{Sig:"10 kg",Aylanish:"1600 ayl/min",Energiya:"A",Shovqin:"48dB",Kafolat:"3 yil"}},
+  {id:14,cat:3,name:'Artel 60-AS Kir yuvish',price:3990000,disc:3490000,e:"🌀",r:4.2,rv:456,st:55,feat:false,views:7800,sp:{Sig:"6 kg",Aylanish:"1000 ayl/min",Energiya:"A++",Dastur:"16 ta",Kafolat:"2 yil"}},
+  {id:15,cat:4,name:'Midea Xtreme Save 12000 BTU',price:5990000,disc:4990000,e:"❄️",r:4.5,rv:312,st:25,feat:true,views:4200,sp:{Quvvat:"12000 BTU",Xona:"35 m²",Inverter:"Ha",WiFi:"Ha",Kafolat:"3 yil"}},
+  {id:16,cat:4,name:'LG Artcool Gallery 18000 BTU',price:12500000,disc:null,e:"❄️",r:4.8,rv:78,st:7,feat:false,views:890,sp:{Quvvat:"18000 BTU",Xona:"55 m²",Inverter:"Ha",Ovoz:"19 dB",Kafolat:"3 yil"}},
+  {id:17,cat:4,name:'Samsung WindFree 9000 BTU',price:7990000,disc:6500000,e:"❄️",r:4.6,rv:156,st:14,feat:false,views:2100,sp:{Quvvat:"9000 BTU",Xona:"25 m²",WindFree:"Ha","5G":"Ha",Kafolat:"3 yil"}},
+  {id:18,cat:5,name:'Artel Gaz Plitasi 4 gorelli',price:2990000,disc:2490000,e:"🍳",r:4.4,rv:567,st:60,feat:false,views:8900,sp:{Goreli:"4 ta",Material:"Emali",Kaspala:"Bor",Termostat:"Bor",Kafolat:"2 yil"}},
+  {id:19,cat:5,name:'Bosch Serie 6 HGA298BS0',price:8500000,disc:null,e:"🍳",r:4.7,rv:34,st:6,feat:false,views:420,sp:{Goreli:"4 ta",Material:"Paslanmas po'lat",Konveksiya:"Ha",Hajm:"67 litr",Kafolat:"3 yil"}},
+  {id:20,cat:5,name:'Electrolux Mikrotolqinli 20L',price:1990000,disc:1690000,e:"📡",r:4.3,rv:289,st:45,feat:false,views:5600,sp:{Hajm:"20 litr",Quvvat:"700 W",Grill:"Ha",Dastur:"5 ta",Kafolat:"1 yil"}},
+  {id:21,cat:5,name:'Tefal Cook4Me+ Multivarka',price:3490000,disc:2990000,e:"🍲",r:4.6,rv:234,st:18,feat:false,views:3200,sp:{Hajm:"6 litr",Dastur:"50 ta",Bosim:"Ha",Ekran:"Sensorli",Kafolat:"2 yil"}},
+  {id:22,cat:6,name:'Dyson V15 Detect Absolute',price:8990000,disc:7990000,e:"🧹",r:4.9,rv:67,st:8,feat:true,views:1200,sp:{Tur:"Simsiz",Batareya:"60 daqiqa",Lazer:"Ha",HEPA:"Ha",Kafolat:"2 yil"}},
+  {id:23,cat:6,name:'Samsung Jet 90 Complete',price:5990000,disc:null,e:"🧹",r:4.6,rv:123,st:16,feat:false,views:1800,sp:{Tur:"Simsiz",Batareya:"60 daqiqa",Kuch:"200 AW",Og_irlik:"1.4 kg",Kafolat:"2 yil"}},
+  {id:24,cat:6,name:'iRobot Roomba j7+ Robot',price:12990000,disc:10990000,e:"🤖",r:4.7,rv:45,st:5,feat:false,views:670,sp:{Tur:"Robot",Xarita:"Ha",WiFi:"Ha",Avtomatik:"Ha",Kafolat:"2 yil"}},
+  {id:25,cat:7,name:'Ballu BEC/AT-2000 Konvektor',price:1490000,disc:1190000,e:"🔥",r:4.4,rv:234,st:35,feat:false,views:4500,sp:{Quvvat:"2000 W",Tur:"Elektr",Termostat:"Ha",Himoya:"IPX4",Kafolat:"2 yil"}},
+  {id:26,cat:7,name:'Artel AGFS-24 Gaz Konvektor',price:2490000,disc:null,e:"🔥",r:4.5,rv:167,st:20,feat:false,views:2800,sp:{Quvvat:"24 MJ/h",Tur:"Gaz",Xona:"60 m²",Kafolat:"3 yil"}},
+  {id:27,cat:8,name:'Samsung Soundbar HW-Q990B',price:9990000,disc:8500000,e:"🔊",r:4.8,rv:56,st:4,feat:false,views:780,sp:{Kanallar:"11.1.4",Quvvat:"656 W",Dolby:"Ha",WiFi:"Ha",Kafolat:"2 yil"}},
+  {id:28,cat:8,name:'JBL Charge 5 Portable',price:1490000,disc:1290000,e:"🔊",r:4.7,rv:345,st:50,feat:false,views:6700,sp:{Tur:"Portativ",Batareya:"20 soat",Su_himoya:"IP67",Bluetooth:"5.1",Kafolat:"1 yil"}},
+];
+
+// ===== STATE =====
+let cart = JSON.parse(localStorage.getItem('Artel_cart')||'[]');
+let wishlist = JSON.parse(localStorage.getItem('Artel_wish')||'[]');
+let currentModal = null;
+let modalQty = 1;
+let currentPage = 1;
+const PER_PAGE = 12;
+let filtered = [...PRODUCTS];
+let searchQuery = '';
+
+// ===== UTILS =====
+const fmt = n => n.toLocaleString('uz-UZ') + " so'm";
+const getCat = id => CATS.find(c=>c.id===id);
+const getP = id => PRODUCTS.find(p=>p.id===id);
+
+function toast(msg, type='') {
+  const c = document.getElementById('toastEl');
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const th = document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme = th;
+  document.querySelector('.theme-btn').textContent = th==='dark'?'☀️':'🌙';
+}
+
+// ===== PAGES =====
+function showPage(p) {
+  document.getElementById('page-home').style.display = p==='home'?'':'none';
+  document.getElementById('page-products').style.display = p==='products'?'':'none';
+  if(p==='products') applyFilters();
+  window.scrollTo(0,0);
+}
+
+// ===== CATEGORIES =====
+function renderCats() {
+  const hc = document.getElementById('homeCats');
+  hc.innerHTML = `<div class="cat-card active" id="cat-all" onclick="filterByCat('')"><div class="cat-icon">🏪</div><div class="cat-name">Barchasi</div><div class="cat-count">${PRODUCTS.length} ta</div></div>` +
+    CATS.map(c=>`<div class="cat-card" id="cat-${c.slug}" onclick="filterByCat('${c.slug}')"><div class="cat-icon">${c.icon}</div><div class="cat-name">${c.name}</div><div class="cat-count">${PRODUCTS.filter(p=>p.cat===c.id).length} ta</div></div>`).join('');
+  const cf = document.getElementById('catFilter');
+  cf.innerHTML = '<option value="">Barcha kategoriyalar</option>' + CATS.map(c=>`<option value="${c.slug}">${c.icon} ${c.name}</option>`).join('');
+}
+
+function filterByCat(slug) {
+  document.querySelectorAll('.cat-card').forEach(el=>el.classList.remove('active'));
+  const t = document.getElementById('cat-'+(slug||'all'));
+  if(t) t.classList.add('active');
+  showPage('products');
+  document.getElementById('catFilter').value = slug;
+  searchQuery='';
+  document.getElementById('searchInput').value='';
+  applyFilters();
+}
+
+// ===== PRODUCT CARD =====
+function cardHTML(p) {
+  const cat = getCat(p.cat);
+  const price = p.disc||p.price;
+  const discPct = p.disc ? Math.round((1-p.disc/p.price)*100) : 0;
+  const inW = wishlist.includes(p.id);
+  let badge = '';
+  if(p.disc) badge = `<div class="product-badge">-${discPct}%</div>`;
+  else if(p.views>5000) badge = `<div class="product-badge hot-badge">🔥 HOT</div>`;
+  else if(p.id>20) badge = `<div class="product-badge new-badge">YANGI</div>`;
+  return `<div class="product-card">
+    <div class="product-img-wrap" onclick="openModal(${p.id})">
+      ${badge}
+      <span>${p.e}</span>
+      <button class="product-wish${inW?' active':''}" onclick="event.stopPropagation();toggleWish(${p.id},this)">${inW?'❤️':'🤍'}</button>
+    </div>
+    <div class="product-body">
+      <div class="product-cat-tag">${cat?cat.name:''}</div>
+      <div class="product-name" onclick="openModal(${p.id})">${p.name}</div>
+      <div class="product-rating"><span class="stars">${'⭐'.repeat(Math.floor(p.r))}</span><span class="rating-count">(${p.rv})</span></div>
+      <div class="product-price-row">
+        <div class="price-block">
+          <span class="price-current">${fmt(price)}</span>
+          ${p.disc?`<span class="price-old">${fmt(p.price)}</span><span class="price-discount">-${discPct}%</span>`:''}
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart(${p.id})" title="Savatga qo'shish">+</button>
+      </div>
+      <div class="stock-info ${p.st>0?'in-stock':'out-stock'}">${p.st>0?'✅ Mavjud ('+p.st+' ta)':'❌ Tugadi'}</div>
+    </div>
+  </div>`;
+}
+
+// ===== HOME =====
+function renderHome() {
+  document.getElementById('featuredGrid').innerHTML = PRODUCTS.filter(p=>p.feat).slice(0,8).map(cardHTML).join('');
+  document.getElementById('newGrid').innerHTML = [...PRODUCTS].sort((a,b)=>b.id-a.id).slice(0,8).map(cardHTML).join('');
+  animNum('sCnt', PRODUCTS.length);
+  animNum('cCnt', CATS.length);
+  rotateHero();
+}
+
+function animNum(id, target) {
+  const el = document.getElementById(id);
+  let c=0; const step=Math.ceil(target/40);
+  const t = setInterval(()=>{c=Math.min(c+step,target);el.textContent=c+'+';if(c>=target)clearInterval(t);},40);
+}
+
+function rotateHero() {
+  const feat = PRODUCTS.filter(p=>p.feat);
+  let i=0;
+  function upd() {
+    const p=feat[i%feat.length];
+    document.getElementById('hEmoji').textContent=p.e;
+    document.getElementById('hName').textContent=p.name;
+    document.getElementById('hPrice').textContent=fmt(p.disc||p.price);
+    document.getElementById('hOld').textContent=p.disc?fmt(p.price):'';
+    document.getElementById('hRating').textContent=p.r+' ('+p.rv+' ta sharh)';
+    i++;
+  }
+  upd(); setInterval(upd,4500);
+}
+
+// ===== PRODUCTS PAGE =====
+function applyFilters() {
+  const slug = document.getElementById('catFilter').value;
+  const sort = document.getElementById('sortFilter').value;
+  const pr = document.getElementById('priceFilter').value;
+  let ps = [...PRODUCTS];
+  if(searchQuery) { const q=searchQuery.toLowerCase(); ps=ps.filter(p=>p.name.toLowerCase().includes(q)); document.getElementById('searchInfoBar').style.display=''; document.getElementById('searchQueryTxt').textContent=searchQuery; }
+  else document.getElementById('searchInfoBar').style.display='none';
+  if(slug) { const cat=CATS.find(c=>c.slug===slug); if(cat) ps=ps.filter(p=>p.cat===cat.id); }
+  if(pr) { const [mn,mx]=pr.split('-').map(Number); ps=ps.filter(p=>{const ep=p.disc||p.price; return ep>=mn&&ep<=mx;}); }
+  if(sort==='price_asc') ps.sort((a,b)=>(a.disc||a.price)-(b.disc||b.price));
+  else if(sort==='price_desc') ps.sort((a,b)=>(b.disc||b.price)-(a.disc||a.price));
+  else if(sort==='popular') ps.sort((a,b)=>b.views-a.views);
+  else if(sort==='discount') ps=ps.filter(p=>p.disc).sort((a,b)=>(1-b.disc/b.price)-(1-a.disc/a.price));
+  else ps.sort((a,b)=>b.id-a.id);
+  filtered=ps; currentPage=1;
+  document.getElementById('filtersCount').textContent=ps.length+' ta mahsulot';
+  const catName = slug ? CATS.find(c=>c.slug===slug)?.name : 'Barcha toifalar';
+  document.getElementById('prodSubtitle').textContent = catName||'Barcha toifalar';
+  renderGrid(); renderPagination();
+}
+
+function renderGrid() {
+  const start=(currentPage-1)*PER_PAGE;
+  const page=filtered.slice(start,start+PER_PAGE);
+  const g=document.getElementById('allProductsGrid');
+  if(!page.length) { g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:12px">🔍</div><div style="font-weight:700">Mahsulot topilmadi</div></div>`; return; }
+  g.innerHTML=page.map(cardHTML).join('');
+}
+
+function renderPagination() {
+  const total=Math.ceil(filtered.length/PER_PAGE);
+  const pag=document.getElementById('pagination');
+  if(total<=1){pag.innerHTML='';return;}
+  let h='';
+  h+=`<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for(let i=1;i<=total;i++) {
+    if(i===1||i===total||(i>=currentPage-2&&i<=currentPage+2)) h+=`<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+    else if(i===currentPage-3||i===currentPage+3) h+=`<span class="page-ellipsis">…</span>`;
+  }
+  h+=`<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}>›</button>`;
+  pag.innerHTML=h;
+}
+
+function goPage(n) {
+  const total=Math.ceil(filtered.length/PER_PAGE);
+  if(n<1||n>total)return;
+  currentPage=n;
+  renderGrid(); renderPagination();
+  document.getElementById('page-products').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== SEARCH =====
+function doSearch() {
+  searchQuery=document.getElementById('searchInput').value.trim();
+  if(searchQuery){showPage('products');applyFilters();}
+}
+
+// ===== MODAL =====
+function openModal(id) {
+  const p=getP(id); if(!p)return;
+  currentModal=p; modalQty=1;
+  const cat=getCat(p.cat);
+  const price=p.disc||p.price;
+  const discPct=p.disc?Math.round((1-p.disc/p.price)*100):0;
+  document.getElementById('mImg').textContent=p.e;
+  document.getElementById('mCat').textContent=cat?cat.name:'';
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('mRating').textContent=p.r+' ★ ('+p.rv+' ta sharh)';
+  document.getElementById('mPrice').textContent=fmt(price);
+  document.getElementById('mOldPrice').textContent=p.disc?fmt(p.price)+' (-'+discPct+'%)':'';
+  document.getElementById('mDesc').textContent=p.name+' — yuqori sifatli mahsulot. Arteldan xarid qiling va 3 yillik kafolat oling!';
+  document.getElementById('mQty').textContent='1';
+  document.getElementById('mSpecs').innerHTML=Object.entries(p.sp||{}).map(([k,v])=>`<div class="spec-item"><div class="spec-key">${k.replace(/_/g,' ')}</div><div class="spec-val">${v}</div></div>`).join('');
+  document.getElementById('mStock').innerHTML=p.st>0?`<span class="stock-info in-stock">✅ Mavjud — ${p.st} ta</span>`:`<span class="stock-info out-stock">❌ Tugagan</span>`;
+  const wb=document.getElementById('wishBtn');
+  wb.textContent=wishlist.includes(p.id)?'❤️':'🤍';
+  wb.classList.toggle('active',wishlist.includes(p.id));
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeProductModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow='';
+  currentModal=null;
+}
+
+function changeModalQty(d) {
+  modalQty=Math.max(1,Math.min(modalQty+d,currentModal?.st||99));
+  document.getElementById('mQty').textContent=modalQty;
+}
+
+function addFromModal() {
+  if(!currentModal)return;
+  for(let i=0;i<modalQty;i++) addToCart(currentModal.id,false);
+  toast(`🛒 "${currentModal.name}" savatga qo'shildi!`,'success');
+  updateCartBadge(); closeProductModal();
+}
+
+function toggleModalWish() {
+  if(!currentModal)return;
+  toggleWish(currentModal.id);
+  const wb=document.getElementById('wishBtn');
+  wb.textContent=wishlist.includes(currentModal.id)?'❤️':'🤍';
+  wb.classList.toggle('active',wishlist.includes(currentModal.id));
+}
+
+// ===== WISHLIST =====
+function toggleWish(id,el) {
+  const idx=wishlist.indexOf(id);
+  if(idx===-1){wishlist.push(id);toast('❤️ Sevimlilarga qo\'shildi!','success');}
+  else{wishlist.splice(idx,1);toast('💔 Sevimlilardan olib tashlandi');}
+  if(el){el.textContent=wishlist.includes(id)?'❤️':'🤍';el.classList.toggle('active',wishlist.includes(id));}
+  localStorage.setItem('Artel_wish',JSON.stringify(wishlist));
+}
+
+// ===== CART =====
+function addToCart(id,showToast=true) {
+  const p=getP(id); if(!p||p.st===0){toast('❌ Mahsulot tugagan!','error');return;}
+  const item=cart.find(i=>i.id===id);
+  if(item)item.qty=Math.min(item.qty+1,p.st);
+  else cart.push({id,qty:1});
+  saveCart(); updateCartBadge();
+  if(showToast)toast(`🛒 "${p.name}" savatga qo'shildi!`,'success');
+}
+
+function removeFromCart(id) {
+  cart=cart.filter(i=>i.id!==id);
+  saveCart(); updateCartBadge(); renderCartItems();
+}
+
+function changeCartQty(id,d) {
+  const item=cart.find(i=>i.id===id);
+  const p=getP(id); if(!item)return;
+  item.qty=Math.max(1,Math.min(item.qty+d,p.st));
+  saveCart(); updateCartBadge(); renderCartItems();
+}
+
+function saveCart(){localStorage.setItem('Artel_cart',JSON.stringify(cart));}
+
+function updateCartBadge() {
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const b=document.getElementById('cartBadge');
+  b.style.display=total>0?'':'none';
+  b.textContent=total;
+}
+
+function openCart() { renderCartItems(); document.getElementById('cartOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.body.style.overflow=''; }
+
+function renderCartItems() {
+  const el=document.getElementById('cartItemsEl');
+  const foot=document.getElementById('cartFoot');
+  if(!cart.length) {
+    el.innerHTML=`<div class="cart-empty"><div style="font-size:3.5rem">🛒</div><div style="font-weight:700">Savat bo'sh</div><div style="font-size:.83rem">Mahsulot qo'shing</div></div>`;
+    foot.style.display='none'; return;
+  }
+  foot.style.display='';
+  let sub=0;
+  el.innerHTML=cart.map(item=>{
+    const p=getP(item.id); if(!p)return'';
+    const price=p.disc||p.price;
+    const line=price*item.qty; sub+=line;
+    return `<div class="cart-item">
+      <div class="cart-item-img">${p.e}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">${fmt(line)}</div>
+        <div class="cart-item-controls">
+          <button class="ci-qty-btn" onclick="changeCartQty(${p.id},-1)">−</button>
+          <span class="ci-qty">${item.qty}</span>
+          <button class="ci-qty-btn" onclick="changeCartQty(${p.id},1)">+</button>
+          <button class="cart-item-remove" onclick="removeFromCart(${p.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('cSubtotal').textContent=fmt(sub);
+  document.getElementById('cTotal').textContent=fmt(sub+15000);
+}
+
+// ===== CHECKOUT =====
+function openCheckout() {
+  closeCart();
+  let sub=0;
+  const items=cart.map(item=>{
+    const p=getP(item.id); const price=p.disc||p.price; sub+=price*item.qty;
+    return `<div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:5px"><span>${p.e} ${p.name} × ${item.qty}</span><span style="font-weight:800">${fmt(price*item.qty)}</span></div>`;
+  }).join('');
+  document.getElementById('checkoutSum').innerHTML=`<div style="font-weight:800;margin-bottom:8px;font-size:.88rem">📋 Buyurtma tarkibi</div>${items}<div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:800"><span>Jami:</span><span>${fmt(sub+15000)}</span></div>`;
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function placeOrder() {
+  const name=document.getElementById('fn').value.trim();
+  const phone=document.getElementById('fp').value.trim();
+  const addr=document.getElementById('fa').value.trim();
+  if(!name||!phone||!addr){toast('❌ Iltimos, barcha majburiy maydonlarni to\'ldiring!','error');return;}
+  cart=[]; saveCart(); updateCartBadge(); closeCheckout();
+  toast('✅ Buyurtmangiz qabul qilindi! Tez orada bog\'lanamiz.','success');
+  showPage('home');
+}
+
+// ===== TIMER =====
+function startTimer() {
+  function tick(){
+    const now=new Date(); const end=new Date(); end.setHours(23,59,59,0);
+    let d=Math.max(0,Math.floor((end-now)/1000));
+    const h=Math.floor(d/3600); d%=3600; const m=Math.floor(d/60); const s=d%60;
+    document.getElementById('tH').textContent=String(h).padStart(2,'0');
+    document.getElementById('tM').textContent=String(m).padStart(2,'0');
+    document.getElementById('tS').textContent=String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+}
+
+// ===== INIT =====
+renderCats();
+renderHome();
+updateCartBadge();
+startTimer();
+</script>
+</body>
+</html>
